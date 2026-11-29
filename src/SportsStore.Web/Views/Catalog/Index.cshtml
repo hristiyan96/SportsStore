@@ -8,9 +8,9 @@
         <p class="eyebrow">In stock</p>
         <h1 class="catalog-title">Catalog</h1>
 
-        <form method="get" asp-action="Index" class="catalog-filters">
+        <form method="get" asp-action="Index" class="catalog-filters" data-catalog-form>
             <label class="visually-hidden" for="search">Search</label>
-            <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Name, brand, or SKU" />
+            <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Name, brand, or SKU" autocomplete="off" />
 
             <label class="visually-hidden" for="categoryId">Category</label>
             <select id="categoryId" name="categoryId" class="form-select">
@@ -31,39 +31,12 @@
             <button type="submit" class="btn btn-accent">Search</button>
         </form>
 
-        <p class="catalog-count">@Model.TotalCount @(Model.TotalCount == 1 ? "product" : "products")</p>
-
-        @if (Model.Items.Count == 0)
-        {
-            <div class="page-panel">
-                <p class="mb-0">Nothing in stock matches that search. Try another name, or clear the category.</p>
-            </div>
-        }
-        else
-        {
-            <div class="row g-4">
-                @foreach (var item in Model.Items)
-                {
-                    <div class="col-md-6 col-lg-4">
-                        <partial name="_ProductCard" model="item" />
-                    </div>
-                }
-            </div>
-        }
-
-        @if (Model.TotalPages > 1)
-        {
-            <nav class="catalog-pager" aria-label="Catalog pages">
-                @if (Model.Page > 1)
-                {
-                    <a asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page - 1)">Previous</a>
-                }
-                <span>Page @Model.Page of @Model.TotalPages</span>
-                @if (Model.Page < Model.TotalPages)
-                {
-                    <a asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page + 1)">Next</a>
-                }
-            </nav>
-        }
+        <div id="catalog-results" aria-live="polite">
+            <partial name="_CatalogResults" model="Model" />
+        </div>
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/catalog.js" asp-append-version="true"></script>
+}

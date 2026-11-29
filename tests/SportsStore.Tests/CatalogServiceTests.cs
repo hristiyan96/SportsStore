@@ -22,6 +22,10 @@ public class CatalogServiceTests
 
         Assert.Equal(new[] { 900 }, byName.Items.Select(item => item.Id));
         Assert.Equal("Trail Boot", byName.Search);
+
+        var blank = await catalog.GetPageAsync("   ", null, 1);
+        Assert.Null(blank.Search);
+        Assert.True(blank.TotalCount >= 12);
         Assert.Equal(new[] { 900 }, bySku.Items.Select(item => item.Id));
         Assert.Equal(new[] { 900 }, byBrand.Items.Select(item => item.Id));
         Assert.Equal("Quanta", byBrand.Items[0].BrandName);

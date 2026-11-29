@@ -21,6 +21,11 @@ public class CatalogController : Controller
     public async Task<IActionResult> Index(string? search, int? categoryId, int page = 1, CancellationToken cancellationToken = default)
     {
         var model = await _catalog.GetPageAsync(search, categoryId, page, cancellationToken);
+        if (Request.Headers.XRequestedWith == "XMLHttpRequest")
+        {
+            return PartialView("_CatalogResults", model);
+        }
+
         return View(model);
     }
 
