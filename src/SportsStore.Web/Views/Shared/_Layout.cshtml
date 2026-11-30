@@ -25,7 +25,10 @@
                             <a class="nav-link" asp-area="" asp-controller="Catalog" asp-action="Index">Catalog</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>
+                            @{
+                                var cartCount = SportsStore.Web.Infrastructure.CartSession.Read(Context.Session).Sum(line => line.Quantity);
+                            }
+                            <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Index">Cart@(cartCount > 0 ? $" ({cartCount})" : "")</a>
                         </li>
                         @if (User.IsInRole(SportsStore.Data.Seeding.IdentitySeeder.AdministratorRole))
                         {
