@@ -100,6 +100,7 @@ public class CartService : ICartService
                 product.Id,
                 product.Name,
                 product.Sku,
+                product.ImageUrl,
                 product.Price,
                 product.StockQuantity
             })
@@ -128,6 +129,7 @@ public class CartService : ICartService
                 ProductId = product.Id,
                 Name = product.Name,
                 Sku = product.Sku,
+                ImageUrl = product.ImageUrl,
                 UnitPrice = product.Price,
                 Quantity = quantity,
                 StockQuantity = product.StockQuantity

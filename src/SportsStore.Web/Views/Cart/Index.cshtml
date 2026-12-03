@@ -26,6 +26,14 @@
                 @foreach (var item in Model.Items)
                 {
                     <article class="cart-line">
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img class="cart-thumb" src="@item.ImageUrl" alt="" />
+                        }
+                        else
+                        {
+                            <span class="cart-thumb product-photo-empty" aria-hidden="true"></span>
+                        }
                         <div>
                             <h2>
                                 <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a>

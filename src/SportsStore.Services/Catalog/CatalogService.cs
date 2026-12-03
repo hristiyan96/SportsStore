@@ -59,6 +59,8 @@ public class CatalogService : ICatalogService
                 Sku = p.Sku,
                 Price = p.Price,
                 StockQuantity = p.StockQuantity,
+                CategoryId = p.CategoryId,
+                ImageUrl = p.ImageUrl,
                 CategoryName = p.Category.Name,
                 BrandName = p.Brand.Name
             })
@@ -75,6 +77,28 @@ public class CatalogService : ICatalogService
         };
     }
 
+    public async Task<IReadOnlyList<CatalogItem>> ListActiveAsync(CancellationToken cancellationToken = default)
+    {
+        return await _db.Products
+            .AsNoTracking()
+            .Where(product => product.IsActive)
+            .OrderBy(product => product.Category.Name)
+            .ThenBy(product => product.Name)
+            .Select(product => new CatalogItem
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Sku = product.Sku,
+                Price = product.Price,
+                StockQuantity = product.StockQuantity,
+                CategoryId = product.CategoryId,
+                ImageUrl = product.ImageUrl,
+                CategoryName = product.Category.Name,
+                BrandName = product.Brand.Name
+            })
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<ProductDetails?> GetDetailsAsync(int id, CancellationToken cancellationToken = default)
     {
         return await _db.Products
@@ -88,6 +112,7 @@ public class CatalogService : ICatalogService
                 Sku = p.Sku,
                 Price = p.Price,
                 StockQuantity = p.StockQuantity,
+                ImageUrl = p.ImageUrl,
                 CategoryName = p.Category.Name,
                 BrandName = p.Brand.Name,
                 BrandCountry = p.Brand.Country

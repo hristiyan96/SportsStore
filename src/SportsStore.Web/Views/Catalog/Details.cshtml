@@ -8,6 +8,18 @@
     <div class="container">
         <p class="eyebrow">@product.CategoryName</p>
         <div class="page-panel product-detail">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                    {
+                        <img class="product-photo detail-photo" src="@product.ImageUrl" alt="@product.Name" />
+                    }
+                    else
+                    {
+                        <span class="product-photo product-photo-empty detail-photo" aria-hidden="true"></span>
+                    }
+                </div>
+                <div class="col-lg-7">
             <h1>@product.Name</h1>
             <p class="catalog-meta">@product.BrandName · @product.BrandCountry</p>
             <p class="page-copy">@product.Description</p>
@@ -28,6 +40,8 @@
                 </form>
             }
             <a asp-action="Index">Back to the catalog</a>
+                </div>
+            </div>
         </div>
 
         <div class="page-panel product-detail">

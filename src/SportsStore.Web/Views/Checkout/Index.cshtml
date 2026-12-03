@@ -44,7 +44,13 @@
                     <h2>In this order</h2>
                     @foreach (var item in cart.Items)
                     {
-                        <p>@item.Quantity × @item.Name</p>
+                        <p class="checkout-line">
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="" />
+                            }
+                            <span>@item.Quantity × @item.Name</span>
+                        </p>
                     }
                     <p class="cart-total">Total @cart.Total.ToString("0.00") EUR</p>
                 </div>

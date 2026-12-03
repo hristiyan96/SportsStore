@@ -12,6 +12,10 @@ public class CatalogItem
 
     public int StockQuantity { get; init; }
 
+    public int CategoryId { get; init; }
+
+    public string? ImageUrl { get; init; }
+
     public string CategoryName { get; init; } = string.Empty;
 
     public string BrandName { get; init; } = string.Empty;
@@ -30,6 +34,8 @@ public class ProductDetails
     public decimal Price { get; init; }
 
     public int StockQuantity { get; init; }
+
+    public string? ImageUrl { get; init; }
 
     public string CategoryName { get; init; } = string.Empty;
 

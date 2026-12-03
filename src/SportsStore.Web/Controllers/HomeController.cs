@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using SportsStore.Services.Catalog;
 using SportsStore.Web.Models;
 
 namespace SportsStore.Web.Controllers;
@@ -7,15 +8,18 @@ namespace SportsStore.Web.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
+    private readonly ICatalogService _catalog;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(ILogger<HomeController> logger, ICatalogService catalog)
     {
         _logger = logger;
+        _catalog = catalog;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        return View();
+        var products = await _catalog.ListActiveAsync(cancellationToken);
+        return View(products);
     }
 
     public IActionResult About()
