@@ -36,7 +36,26 @@
                         <span asp-validation-for="City" class="cart-error"></span>
                     </div>
 
-                    <button type="submit" class="btn btn-accent">Place order</button>
+                    <fieldset class="payment-choice">
+                        <legend>Payment</legend>
+                        <label class="payment-option">
+                            <input asp-for="PaymentMethod" type="radio" value="Cash" />
+                            <span>
+                                <strong>Cash</strong>
+                                <small>Pay when the order is delivered.</small>
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input asp-for="PaymentMethod" type="radio" value="Card" />
+                            <span>
+                                <strong>Card</strong>
+                                <small>@(ViewData["StripeReady"] is true ? "Pay now on Stripe's secure page." : "Practice card on this site. No bank is charged.")</small>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <span asp-validation-for="PaymentMethod" class="cart-error"></span>
+
+                    <button type="submit" class="btn btn-accent">Continue</button>
                 </form>
             </div>
             <div class="col-lg-5">

@@ -21,4 +21,7 @@ public class CheckoutForm
     [Required(ErrorMessage = "Enter the city.")]
     [StringLength(80, MinimumLength = 2)]
     public string City { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Choose cash or card.")]
+    public string PaymentMethod { get; set; } = "Cash";
 }

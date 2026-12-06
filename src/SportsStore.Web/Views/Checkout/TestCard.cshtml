@@ -1,0 +1,43 @@
+@model SportsStore.Web.Models.TestCardForm
+@{
+    ViewData["Title"] = "Test card";
+    var total = (decimal)ViewData["Total"]!;
+}
+
+<section class="band">
+    <div class="container">
+        <p class="eyebrow">Test payment</p>
+        <h1 class="catalog-title">Card</h1>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <form method="post" class="page-panel" asp-action="TestCard">
+                    <p class="test-note">This is a practice payment. The card number stays in the browser and no bank is charged. Use <strong>4242 4242 4242 4242</strong>, any future expiry, and any three digits.</p>
+                    <div asp-validation-summary="ModelOnly" class="cart-error"></div>
+                    <div class="mb-3">
+                        <label asp-for="CardNumber" class="form-label"></label>
+                        <input asp-for="CardNumber" class="form-control" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" />
+                        <span asp-validation-for="CardNumber" class="cart-error"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label asp-for="Expiry" class="form-label"></label>
+                            <input asp-for="Expiry" class="form-control" autocomplete="off" placeholder="12/34" />
+                            <span asp-validation-for="Expiry" class="cart-error"></span>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label asp-for="Cvc" class="form-label"></label>
+                            <input asp-for="Cvc" class="form-control" inputmode="numeric" autocomplete="off" placeholder="123" />
+                            <span asp-validation-for="Cvc" class="cart-error"></span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-accent">Pay @total.ToString("0.00") EUR</button>
+                    <a class="test-cancel" asp-action="Index">Back to checkout</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

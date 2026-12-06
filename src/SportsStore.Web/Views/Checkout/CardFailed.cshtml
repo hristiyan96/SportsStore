@@ -1,0 +1,16 @@
+@model string
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<section class="band">
+    <div class="container">
+        <div class="page-panel">
+            <p class="eyebrow">Card</p>
+            <h1>The payment did not finish the order</h1>
+            <p class="page-copy">@Model</p>
+            <p class="mb-0">If the card was charged, contact the shop with the time of the payment. The cart is still here so you can try cash, or card again once the item is back in stock.</p>
+            <a asp-controller="Cart" asp-action="Index">Back to the cart</a>
+        </div>
+    </div>
+</section>

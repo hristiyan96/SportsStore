@@ -35,6 +35,10 @@ public class AdminOrderDetail
 
     public OrderStatus Status { get; init; }
 
+    public PaymentMethod PaymentMethod { get; init; }
+
+    public PaymentStatus PaymentStatus { get; init; }
+
     public DateTime CreatedOn { get; init; }
 
     public IReadOnlyList<AdminOrderLine> Lines { get; init; } = Array.Empty<AdminOrderLine>();

@@ -109,6 +109,28 @@ public class OrderServiceTests
         Assert.Null(await orders.GetReceiptAsync(404));
     }
 
+    [Fact]
+    public async Task Place_records_a_card_payment_once()
+    {
+        using var store = Store.Sqlite();
+        store.Db.Products.Add(Store.Product(730, "Paid Ball", stock: 3, price: 10m));
+        await store.Db.SaveChangesAsync();
+
+        var orders = new OrderService(store.Db);
+        var lines = new[] { new StoredCartLine { ProductId = 730, Quantity = 2 } };
+        var first = await orders.PlaceAsync(lines, ValidDetails(), paymentMethod: PaymentMethod.Card, stripeSessionId: "cs_test_once", chargedCents: 2000);
+        var second = await orders.PlaceAsync(lines, ValidDetails(), paymentMethod: PaymentMethod.Card, stripeSessionId: "cs_test_once", chargedCents: 2000);
+        var stock = await store.Db.Products.Where(product => product.Id == 730).Select(product => product.StockQuantity).SingleAsync();
+        var saved = await store.Db.Orders.SingleAsync();
+
+        Assert.Null(first.Error);
+        Assert.Equal(first.OrderId, second.OrderId);
+        Assert.Equal(1, stock);
+        Assert.Equal(OrderStatus.Paid, saved.Status);
+        Assert.Equal(PaymentMethod.Card, saved.PaymentMethod);
+        Assert.Equal(PaymentStatus.Paid, saved.PaymentStatus);
+    }
+
     private static CheckoutDetails ValidDetails()
     {
         return new CheckoutDetails

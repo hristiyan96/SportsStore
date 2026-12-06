@@ -37,6 +37,8 @@ builder.Services.AddScoped<IProductAdminService, ProductAdminService>();
 builder.Services.AddScoped<IOrderAdminService, OrderAdminService>();
 builder.Services.AddScoped<ICatalogAdminService, CatalogAdminService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.Configure<SportsStore.Web.Infrastructure.StripeOptions>(builder.Configuration.GetSection(SportsStore.Web.Infrastructure.StripeOptions.SectionName));
+builder.Services.AddScoped<SportsStore.Web.Infrastructure.CardCheckout>();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {

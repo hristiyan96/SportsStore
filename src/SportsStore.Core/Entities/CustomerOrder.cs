@@ -10,6 +10,12 @@ public class CustomerOrder : BaseEntity
 
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
 
+    public PaymentMethod PaymentMethod { get; set; } = PaymentMethod.Cash;
+
+    public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.DueOnDelivery;
+
+    public string? StripeSessionId { get; set; }
+
     public string CustomerName { get; set; } = string.Empty;
 
     public string Phone { get; set; } = string.Empty;

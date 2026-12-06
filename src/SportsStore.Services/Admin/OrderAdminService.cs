@@ -45,6 +45,8 @@ public class OrderAdminService : IOrderAdminService
                 City = order.City,
                 Total = order.Total,
                 Status = order.Status,
+                PaymentMethod = order.PaymentMethod,
+                PaymentStatus = order.PaymentStatus,
                 CreatedOn = order.CreatedOn,
                 Lines = order.Items
                     .OrderBy(item => item.ProductName)

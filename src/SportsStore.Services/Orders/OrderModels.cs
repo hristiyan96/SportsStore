@@ -36,6 +36,12 @@ public class OrderReceipt
 
     public string Status { get; init; } = string.Empty;
 
+    public string PaymentMethod { get; init; } = string.Empty;
+
+    public string PaymentStatus { get; init; } = string.Empty;
+
+    public bool TestPayment { get; init; }
+
     public IReadOnlyList<OrderReceiptLine> Lines { get; init; } = Array.Empty<OrderReceiptLine>();
 }
 

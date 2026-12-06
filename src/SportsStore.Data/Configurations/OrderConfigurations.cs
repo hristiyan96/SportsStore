@@ -16,6 +16,10 @@ public class CustomerOrderConfiguration : IEntityTypeConfiguration<CustomerOrder
         builder.Property(o => o.City).HasMaxLength(80).IsRequired();
         builder.Property(o => o.Total).HasPrecision(18, 2);
         builder.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
+        builder.Property(o => o.PaymentMethod).HasConversion<string>().HasMaxLength(20);
+        builder.Property(o => o.PaymentStatus).HasConversion<string>().HasMaxLength(20);
+        builder.Property(o => o.StripeSessionId).HasMaxLength(120);
+        builder.HasIndex(o => o.StripeSessionId).IsUnique();
 
         builder.HasOne(o => o.User)
             .WithMany(u => u.Orders)

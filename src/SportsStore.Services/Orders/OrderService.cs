@@ -6,6 +6,14 @@ using SportsStore.Services.Cart;
 
 namespace SportsStore.Services.Orders;
 
+public static class Money
+{
+    public static long ToCents(decimal amount)
+    {
+        return (long)Math.Round(amount * 100m, 0, MidpointRounding.AwayFromZero);
+    }
+}
+
 public class OrderService : IOrderService
 {
     private readonly ApplicationDbContext _db;
@@ -15,8 +23,34 @@ public class OrderService : IOrderService
         _db = db;
     }
 
-    public async Task<PlacedOrder> PlaceAsync(IReadOnlyList<StoredCartLine> lines, CheckoutDetails details, string? userId = null, CancellationToken cancellationToken = default)
+    public async Task<PlacedOrder> PlaceAsync(
+        IReadOnlyList<StoredCartLine> lines,
+        CheckoutDetails details,
+        string? userId = null,
+        PaymentMethod paymentMethod = PaymentMethod.Cash,
+        string? stripeSessionId = null,
+        long? chargedCents = null,
+        CancellationToken cancellationToken = default)
     {
+        if (paymentMethod == PaymentMethod.Card && string.IsNullOrWhiteSpace(stripeSessionId))
+        {
+            return new PlacedOrder { Error = "Card payment was not confirmed." };
+        }
+
+        if (!string.IsNullOrWhiteSpace(stripeSessionId))
+        {
+            var existing = await _db.Orders
+                .AsNoTracking()
+                .Where(order => order.StripeSessionId == stripeSessionId)
+                .Select(order => new { order.Id, order.Total })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (existing is not null)
+            {
+                return new PlacedOrder { OrderId = existing.Id, Total = existing.Total };
+            }
+        }
+
         var name = details.CustomerName.Trim();
         var phone = details.Phone.Trim();
         var address = details.ShippingAddress.Trim();
@@ -71,7 +105,10 @@ public class OrderService : IOrderService
             Phone = phone,
             ShippingAddress = address,
             City = city,
-            Status = OrderStatus.Pending,
+            Status = paymentMethod == PaymentMethod.Card ? OrderStatus.Paid : OrderStatus.Pending,
+            PaymentMethod = paymentMethod,
+            PaymentStatus = paymentMethod == PaymentMethod.Card ? PaymentStatus.Paid : PaymentStatus.DueOnDelivery,
+            StripeSessionId = string.IsNullOrWhiteSpace(stripeSessionId) ? null : stripeSessionId,
             UserId = string.IsNullOrWhiteSpace(userId) ? null : userId,
             CreatedOn = DateTime.UtcNow,
             Items = requested.Select(line =>
@@ -89,6 +126,12 @@ public class OrderService : IOrderService
         };
 
         order.Total = order.Items.Sum(item => item.Quantity * item.UnitPrice);
+        if (chargedCents is long expected && Money.ToCents(order.Total) != expected)
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            return new PlacedOrder { Error = "The card charge does not match the current prices." };
+        }
+
         _db.Orders.Add(order);
         await _db.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
@@ -110,6 +153,9 @@ public class OrderService : IOrderService
                 City = order.City,
                 Total = order.Total,
                 Status = order.Status.ToString(),
+                PaymentMethod = order.PaymentMethod.ToString(),
+                PaymentStatus = order.PaymentStatus.ToString(),
+                TestPayment = order.StripeSessionId != null && order.StripeSessionId.StartsWith("test_"),
                 Lines = order.Items
                     .OrderBy(item => item.ProductName)
                     .Select(item => new OrderReceiptLine

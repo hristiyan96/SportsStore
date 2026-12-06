@@ -10,6 +10,7 @@
             <h1>Order @Model.Id</h1>
             <p class="page-copy">@Model.CustomerName<br />@Model.ShippingAddress<br />@Model.City<br />@Model.Phone</p>
             <p>Status: @Model.Status</p>
+            <p>@(Model.PaymentMethod == "Card" ? (Model.TestPayment ? "Paid with the test card. No bank was charged." : "Paid by card through Stripe.") : "Pay with cash when the order is delivered.")</p>
             @foreach (var line in Model.Lines)
             {
                 <p>@line.Quantity × @line.ProductName — @line.LineTotal.ToString("0.00") EUR</p>

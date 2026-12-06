@@ -11,6 +11,7 @@
             <h1>Order @Model.Id</h1>
             <p class="catalog-meta">@Model.CreatedOn.ToString("dd MMM yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture) UTC</p>
             <p>@Model.CustomerName<br />@Model.Phone<br />@Model.ShippingAddress, @Model.City</p>
+            <p>Payment: @Model.PaymentMethod, @Model.PaymentStatus</p>
             @foreach (var line in Model.Lines)
             {
                 <article class="cart-line">
