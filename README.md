@@ -20,7 +20,7 @@ The solution keeps the web interface, the business rules, and the database apart
 | `src/SportsStore.Services` | Catalog, cart, orders, reviews, and administration rules |
 | `src/SportsStore.Data` | Entity Framework Core, SQL Server, migrations, and seed data |
 | `src/SportsStore.Core` | Entities shared by the other projects |
-| `tests/SportsStore.Tests` | xUnit tests for the catalog, cart, and order services |
+| `tests/SportsStore.Tests` | xUnit tests for the catalog, cart, orders, reviews, and administration services |
 
 Controllers call services. Services use `ApplicationDbContext`. Views do not query the database.
 
@@ -59,11 +59,13 @@ That password is for the local database. Registration from the site creates a Us
 
 ## Tests
 
-`dotnet test` runs 14 tests:
+`dotnet test` runs 30 tests:
 
 - Catalog search, inactive products and categories, and paging use the EF Core in-memory provider.
 - Cart add, quantity, stock limits, and remove use the same provider.
-- Checkout uses SQLite, because placing an order depends on a transaction and a conditional stock update. The tests cover a valid order, a short line that rolls stock back, and a product that is no longer for sale.
+- Checkout uses SQLite, because placing an order depends on a transaction and a conditional stock update. The tests cover a valid order, a short line that rolls stock back, a product that is no longer for sale, and a card payment recorded once.
+- Reviews cover the rating and length limits, a product that is not for sale, and one review per customer.
+- Administration covers category and brand changes, product create and deactivate, order status, and the dashboard counts.
 
 ## Security
 
