@@ -43,9 +43,9 @@ body {
 }
 
 .brand-mark {
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 0.4rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 0.55rem;
   object-fit: cover;
 }
 
