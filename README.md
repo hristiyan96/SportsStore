@@ -1,6 +1,6 @@
 # SportsStore
 
-SportsStore is the system for a sports shop in Sofia. Shoppers browse footwear, team kit, and equipment that is actually in stock, keep a cart, and place a delivery order. Staff run the stock room and the orders from an administration area.
+SportsStore is the system for a sports shop in Sofia. Shoppers browse footwear, team kit, and equipment that is actually in stock, keep a cart, and place a delivery order. Staff run the stock room and the orders from an administration area. Disclaimer:Parts of this project were developed with assistance from Cursor's AI agent, specifically the overall design of the website.I reviewed, tested, and understand all code."
 
 ## What the shop does
 
