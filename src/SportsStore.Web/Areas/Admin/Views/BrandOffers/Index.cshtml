@@ -1,0 +1,44 @@
+@model IReadOnlyList<SportsStore.Services.Partnerships.BrandOfferRow>
+@{
+    ViewData["Title"] = "Brand offers";
+}
+
+<section class="band">
+    <div class="container">
+        <p class="eyebrow">Shop floor</p>
+        <h1 class="catalog-title">Brand offers</h1>
+        <p><a asp-controller="Dashboard" asp-action="Index">Dashboard</a> · <a asp-controller="Brands" asp-action="Index">Brands</a></p>
+        @if (ViewData["Error"] is string error)
+        {
+            <p class="cart-error">@error</p>
+        }
+        <div class="page-panel">
+            @if (Model.Count == 0)
+            {
+                <p class="mb-0">No brand has proposed a deal yet.</p>
+            }
+            @foreach (var offer in Model)
+            {
+                <article class="cart-line">
+                    <div>
+                        <h2>@offer.BrandName</h2>
+                        <p class="catalog-meta">@offer.Country · @offer.ContactName · @offer.Email</p>
+                        <p class="mb-0">@offer.Note</p>
+                    </div>
+                    <p>@offer.Status</p>
+                    @if (offer.Status == "Pending")
+                    {
+                        <div>
+                            <form asp-action="Accept" asp-route-id="@offer.Id" method="post">
+                                <button type="submit" class="btn btn-accent">Add to the collection</button>
+                            </form>
+                            <form asp-action="Decline" asp-route-id="@offer.Id" method="post">
+                                <button type="submit" class="btn btn-link cart-remove">Decline</button>
+                            </form>
+                        </div>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>

@@ -25,6 +25,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
 
+    public DbSet<BrandOffer> BrandOffers => Set<BrandOffer>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

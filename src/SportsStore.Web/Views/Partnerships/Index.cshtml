@@ -1,0 +1,55 @@
+@model SportsStore.Web.Models.BrandOfferForm
+@{
+    ViewData["Title"] = "Stock a brand";
+    var sent = ViewData["Sent"] as string;
+}
+
+<section class="band">
+    <div class="container">
+        <div class="page-panel account-form">
+            <p class="eyebrow">Partnerships</p>
+            <h1>Propose a brand</h1>
+            @if (sent is not null)
+            {
+                <p class="page-copy">The offer for @sent is with the shop. Staff will add the brand to the collection if they accept the deal.</p>
+            }
+            else
+            {
+                <p class="page-copy">Tell SportsStore about a brand that should sit on the shelf. Accepting the deal adds that brand to the collection.</p>
+            }
+            <form method="post" asp-action="Index">
+                <div asp-validation-summary="ModelOnly" class="cart-error"></div>
+                <div class="mb-3">
+                    <label asp-for="BrandName" class="form-label"></label>
+                    <input asp-for="BrandName" class="form-control" />
+                    <span asp-validation-for="BrandName" class="cart-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Country" class="form-label"></label>
+                    <input asp-for="Country" class="form-control" />
+                    <span asp-validation-for="Country" class="cart-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ContactName" class="form-label"></label>
+                    <input asp-for="ContactName" class="form-control" />
+                    <span asp-validation-for="ContactName" class="cart-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="cart-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Note" class="form-label"></label>
+                    <textarea asp-for="Note" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Note" class="cart-error"></span>
+                </div>
+                <button type="submit" class="btn btn-accent">Send the offer</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
