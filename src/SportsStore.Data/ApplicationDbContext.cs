@@ -27,6 +27,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<BrandOffer> BrandOffers => Set<BrandOffer>();
 
+    public DbSet<Advertisement> Advertisements => Set<Advertisement>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

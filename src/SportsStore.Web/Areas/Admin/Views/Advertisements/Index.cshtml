@@ -1,0 +1,34 @@
+@model IReadOnlyList<SportsStore.Services.Advertising.AdvertisementItem>
+@{
+    ViewData["Title"] = "Advertisements";
+}
+
+<section class="band">
+    <div class="container">
+        <p class="eyebrow">Shop floor</p>
+        <h1 class="catalog-title">Advertisements</h1>
+        <p><a asp-action="Create">Add an advertisement</a> · <a asp-controller="Dashboard" asp-action="Index">Dashboard</a></p>
+        @if (ViewData["Error"] is string error)
+        {
+            <p class="cart-error">@error</p>
+        }
+        <div class="page-panel">
+            @foreach (var ad in Model)
+            {
+                <article class="cart-line">
+                    <div>
+                        <h2>@ad.Title</h2>
+                        <p class="catalog-meta">@ad.TargetPath · @(ad.IsActive ? "Shown on the home page" : "Hidden")</p>
+                        <p class="mb-0">@ad.Message</p>
+                    </div>
+                    @if (ad.IsActive)
+                    {
+                        <form asp-action="Deactivate" asp-route-id="@ad.Id" method="post">
+                            <button type="submit" class="btn btn-link cart-remove">Hide</button>
+                        </form>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>

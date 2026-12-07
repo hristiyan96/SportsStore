@@ -1,4 +1,4 @@
-﻿@model IReadOnlyList<SportsStore.Services.Catalog.CatalogItem>
+﻿@model SportsStore.Web.Models.HomePage
 @{
     ViewData["Title"] = "Home";
     var categories = new (int Id, string Name, string Image, string Copy)[]
@@ -18,6 +18,26 @@
         <a class="btn btn-accent" asp-controller="Catalog" asp-action="Index">Browse the catalog</a>
     </div>
 </section>
+
+@if (Model.Advertisements.Count > 0)
+{
+    <section class="band ad-band">
+        <div class="container">
+            <div class="row g-3">
+                @foreach (var ad in Model.Advertisements)
+                {
+                    <div class="col-md-6">
+                        <a class="store-ad" href="@ad.TargetPath">
+                            <span>Advertisement</span>
+                            <strong>@ad.Title</strong>
+                            <p>@ad.Message</p>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
 
 <section class="band" data-home-shelf>
     <div class="container">
@@ -43,7 +63,7 @@
         </div>
 
         <div class="row g-4 home-products">
-            @foreach (var item in Model)
+            @foreach (var item in Model.Products)
             {
                 <div class="col-sm-6 col-lg-3" data-category="@item.CategoryId">
                     <partial name="~/Views/Catalog/_ProductCard.cshtml" model="item" />
